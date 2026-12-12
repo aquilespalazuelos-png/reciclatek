@@ -58,3 +58,4 @@ Diseñar, implementar y desplegar una solución integral basada en contenedores 
 - **Hardware**: máquina anfitriona Debian Linux con Docker.
 - **Software**: Docker Engine, Docker Compose, PHP 8.2, Apache, MySQL 8.4, Git.
 - **Red**: red local con acceso a los puertos 80, 443, 8080, 21 y 2222.
+- **Repositorio Git**: https://github.com/aquilespalazuelos-png/reciclatek

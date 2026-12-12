@@ -2,6 +2,8 @@
 
 Solución web basada en contenedores Docker para la gestión de una empresa de reciclaje de tecnología. Proyecto final del curso de virtualización ligera y contenedores.
 
+**Repositorio Git:** https://github.com/aquilespalazuelos-png/reciclatek
+
 ---
 
 ## 📋 Descripción
@@ -147,3 +149,9 @@ Las tablas se crean automáticamente (`CREATE TABLE IF NOT EXISTS`) en `conexion
 ## 👥 Autores
 
 Equipo de trabajo del proyecto final — curso de virtualización ligera y contenedores Docker.
+
+---
+
+## 🔗 Repositorio
+
+Código fuente disponible en: https://github.com/aquilespalazuelos-png/reciclatek
