@@ -1,0 +1,93 @@
+services:
+
+  reciclatek_php:
+    build:
+      context: ./
+      dockerfile: Dockerfile
+    container_name: reciclatek_php
+    mem_limit: 256m
+    ports:
+      - "80:80"
+      - "443:443"
+    environment:
+      DB_HOST: reciclatek_mysql
+      DB_NAME: ${MYSQL_DATABASE:-debian}
+      DB_USER: ${MYSQL_USER:-debian}
+      DB_PASSWORD: ${MYSQL_PASSWORD:-debian}
+    volumes:
+      - ./debian/public_html:/var/www/html
+      - ./debian/public_html:/home/debian/public_html
+      - ./php.ini:/usr/local/etc/php/php.ini:ro
+    depends_on:
+      - reciclatek_mysql
+    restart: always
+    networks:
+      - reciclatek_network
+
+  reciclatek_mysql:
+    image: mysql:8.4
+    container_name: reciclatek_mysql
+    mem_limit: 512m
+    environment:
+      MYSQL_ROOT_PASSWORD: ${MYSQL_ROOT_PASSWORD:-debian}
+      MYSQL_DATABASE: ${MYSQL_DATABASE:-debian}
+      MYSQL_USER: ${MYSQL_USER:-debian}
+      MYSQL_PASSWORD: ${MYSQL_PASSWORD:-debian}
+    volumes:
+      - ./mysql-data:/var/lib/mysql
+      - ./my.cnf:/etc/mysql/conf.d/my.cnf:ro
+    restart: always
+    networks:
+      - reciclatek_network
+
+  reciclatek_phpmyadmin:
+    image: phpmyadmin:5
+    container_name: reciclatek_phpmyadmin
+    mem_limit: 128m
+    environment:
+      PMA_HOST: reciclatek_mysql
+      PMA_USER: ${MYSQL_USER:-debian}
+      PMA_PASSWORD: ${MYSQL_PASSWORD:-debian}
+    ports:
+      - "8080:80"
+    depends_on:
+      - reciclatek_mysql
+    restart: always
+    networks:
+      - reciclatek_network
+
+  reciclatek_proftpd:
+    build:
+      context: ./
+      dockerfile: Dockerfile
+    container_name: reciclatek_proftpd
+    mem_limit: 64m
+    command: proftpd -n -c /etc/proftpd/proftpd.conf
+    ports:
+      - "21:21"
+      - "30000-30009:30000-30009"
+    volumes:
+      - ./debian/public_html:/home/debian/public_html
+    restart: always
+    networks:
+      - reciclatek_network
+
+  reciclatek_sftp:
+    image: atmoz/sftp
+    container_name: reciclatek_sftp
+    mem_limit: 64m
+    command: debian:debian:1000:1000:public_html
+    ports:
+      - "2222:22"
+    volumes:
+      - ./ssh-keys/ssh_host_rsa_key:/etc/ssh/ssh_host_rsa_key:ro
+      - ./ssh-keys/ssh_host_ed25519_key:/etc/ssh/ssh_host_ed25519_key:ro
+      - ./debian/public_html:/home/debian/public_html
+    restart: always
+    networks:
+      - reciclatek_network
+
+networks:
+  reciclatek_network:
+    driver: bridge
+    name: reciclatek_network

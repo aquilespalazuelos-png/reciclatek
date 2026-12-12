@@ -1,0 +1,21 @@
+# --- Datos y volúmenes persistentes (no se versionan) ---
+mysql-data/
+
+# --- Respaldos generados (no se versionan) ---
+debian/public_html/backups/
+backups/
+
+# --- Secretos y credenciales ---
+.env
+
+# --- Artefactos de compilación y logs ---
+build.log
+*.log
+
+# --- Carpetas temporales / respaldos locales ---
+_basura/
+_html_backup/
+
+# --- Sistema ---
+.DS_Store
+Thumbs.db
