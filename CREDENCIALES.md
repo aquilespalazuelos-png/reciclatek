@@ -1,10 +1,30 @@
-# 🔑 Credenciales del Proyecto — ReciclaTek
+# 🔑 Credenciales y accesos del Proyecto — ReciclaTek
 
-Documento con todas las contraseñas y accesos necesarios para operar y evaluar el proyecto.
+Documento con todas las contraseñas y direcciones necesarias para operar y evaluar el proyecto.
 
 ---
 
-## 1. Base de datos MySQL
+## 1. Páginas del sitio (para entrar desde el navegador)
+
+| Página | Dirección | Credenciales |
+|---|---|---|
+| Inicio | `http://reciclatek.local` | — |
+| Precios | `http://reciclatek.local/precios.php` | — |
+| Cotizador | `http://reciclatek.local/cotizador.php` | — |
+| Nosotros | `http://reciclatek.local/nosotros.php` | — |
+| Preguntas frecuentes | `http://reciclatek.local/faq.php` | — |
+| Contacto | `http://reciclatek.local/contacto.php` | — |
+| Electrónica | `http://reciclatek.local/electronica.php` | — |
+| Panel de administración | `http://reciclatek.local/admin.php` | `aquiles` / `1234` |
+| Panel de chat admin | `http://reciclatek.local/admin_chat.php` | `debian` / `debian` |
+| Monitoreo (visitas) | `http://reciclatek.local/prueba_pdo.php` | — |
+| Diagrama de arquitectura | `http://reciclatek.local/diagrama.php` | — |
+| Respaldo (backup) | `http://reciclatek.local/respaldo.php` | — |
+| phpMyAdmin | `http://reciclatek.local:8080` | `debian` / `debian` |
+
+---
+
+## 2. Base de datos MySQL
 
 | Dato | Valor |
 |---|---|
@@ -19,16 +39,6 @@ Estas credenciales están definidas en el archivo `.env`.
 
 ---
 
-## 2. phpMyAdmin
-
-| Dato | Valor |
-|---|---|
-| URL | `http://reciclatek.local:8080` |
-| Usuario | `debian` |
-| Contraseña | `debian` |
-
----
-
 ## 3. Panel de Administración del sitio (`admin.php`)
 
 | Dato | Valor |
@@ -36,6 +46,8 @@ Estas credenciales están definidas en el archivo `.env`.
 | URL | `http://reciclatek.local/admin.php` |
 | Usuario | `aquiles` |
 | Contraseña | `1234` |
+
+Pestañas del panel: Mensajes de contacto · Chat · Cotizaciones · Precios (editables) · Visitas.
 
 > La contraseña se almacena como hash bcrypt en `admin.php`. Para cambiarla, genera un nuevo hash con:
 > `php -r "echo password_hash('nueva_clave', PASSWORD_DEFAULT);"`
@@ -47,9 +59,8 @@ Estas credenciales están definidas en el archivo `.env`.
 | Dato | Valor |
 |---|---|
 | URL | `http://reciclatek.local/admin_chat.php` |
-| Contraseña | `reciclatek2025` |
-
-> Este panel solo pide contraseña (sin usuario).
+| Usuario | `debian` |
+| Contraseña | `debian` |
 
 ---
 
@@ -98,14 +109,14 @@ Estas credenciales están definidas en el archivo `.env`.
 
 ---
 
-## Resumen rápido
+## Resumen rápido de contraseñas
 
 | Servicio | Usuario | Contraseña |
 |---|---|---|
 | MySQL | `debian` (o `root`) | `debian` |
 | phpMyAdmin | `debian` | `debian` |
-| Panel admin | `aquiles` | `1234` |
-| Panel chat admin | *(sin usuario)* | `reciclatek2025` |
+| Panel admin (`admin.php`) | `aquiles` | `1234` |
+| Panel chat admin (`admin_chat.php`) | `debian` | `debian` |
 | FTP | `debian` | `debian` |
 | SFTP | `debian` | `debian` |
 | SSH (anfitrión) | `aq` | `12` |

@@ -137,10 +137,52 @@
         </script>
     <?php endif; ?>
 
-    <!-- REGLA 2 y 3: BOTÓN DE ADMIN (Abre en pestaña nueva y fuerza el login) -->
-    <a href="admin.php?logout=1" target="_blank" style="position: fixed; bottom: 20px; left: 20px; background: #1a1a1a; color: white; padding: 12px 20px; border-radius: 50px; text-decoration: none; font-family: sans-serif; font-weight: bold; box-shadow: 0 4px 15px rgba(0,0,0,0.3); display: flex; align-items: center; gap: 8px; z-index: 1000; font-size: 1rem;">
-        👑 Panel Admin
-    </a>
+    <!-- LIGHTBOX (zoom de imágenes) -->
+    <div id="lightbox" class="lb-overlay" aria-hidden="true">
+        <div class="lb-box">
+            <button type="button" class="lb-close" aria-label="Cerrar">&times;</button>
+            <img class="lb-img" src="" alt="">
+            <div class="lb-cap"><b></b><span></span></div>
+        </div>
+    </div>
+    <script>
+        (function () {
+            const lb = document.getElementById('lightbox');
+            if (!lb) return;
+            const lbImg = lb.querySelector('.lb-img');
+            const capB = lb.querySelector('.lb-cap b');
+            const capS = lb.querySelector('.lb-cap span');
+
+            function abrir(src, titulo, sub) {
+                if (!src) return;
+                lbImg.src = src;
+                lbImg.alt = titulo || '';
+                capB.textContent = titulo || '';
+                capS.textContent = sub || '';
+                lb.classList.add('open');
+                lb.setAttribute('aria-hidden', 'false');
+                document.body.style.overflow = 'hidden';
+            }
+            function cerrar() {
+                lb.classList.remove('open');
+                lb.setAttribute('aria-hidden', 'true');
+                lbImg.src = '';
+                document.body.style.overflow = '';
+            }
+
+            document.addEventListener('click', function (e) {
+                const t = e.target.closest('[data-full]');
+                if (t) {
+                    e.preventDefault();
+                    abrir(t.getAttribute('data-full'), t.getAttribute('data-title') || t.getAttribute('alt') || '', t.getAttribute('data-sub') || '');
+                    return;
+                }
+                if (e.target === lb) cerrar();
+            });
+            lb.querySelector('.lb-close').addEventListener('click', cerrar);
+            document.addEventListener('keydown', function (e) { if (e.key === 'Escape') cerrar(); });
+        })();
+    </script>
 
 </body>
 </html>

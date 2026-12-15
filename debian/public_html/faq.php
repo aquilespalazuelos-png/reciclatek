@@ -8,7 +8,7 @@ include __DIR__ . '/includes/header.php';
     <h1 style="color: #2e7d32; text-align: center;">Preguntas Frecuentes</h1>
 
     <h2>¿Qué materiales aceptan?</h2>
-    <p>Aceptamos tarjetas madre, procesadores, memoria RAM, discos duros, cobre, bronce, aluminio, plásticos (PET, HDPE) y baterías, entre otros. Consulta la página de <a href="precios.php" style="color:#2e7d32;">Precios</a> para el detalle.</p>
+    <p>Aceptamos material electrónico: tarjetas madre, procesadores, memoria RAM, discos duros, chips, dedos de oro, celulares y equipo de cómputo. Consulta la página de <a href="precios.php" style="color:#2e7d32;">Precios</a> para el detalle.</p>
 
     <h2>¿Cómo me pagan?</h2>
     <p>Pagamos en efectivo (pesos mexicanos) al momento de la entrega, una vez pesado y clasificado tu material.</p>

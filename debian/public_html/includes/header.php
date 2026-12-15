@@ -25,6 +25,7 @@ if (!isset($currentPage)) $currentPage = '';
                 <li><a href="nosotros.php" class="<?= $currentPage === 'nosotros'  ? 'active' : '' ?>">Nosotros</a></li>
                 <li><a href="faq.php"      class="<?= $currentPage === 'faq'       ? 'active' : '' ?>">FAQ</a></li>
                 <li><a href="contacto.php" class="<?= $currentPage === 'contacto'  ? 'active' : '' ?>">Contacto</a></li>
+                <li><a href="admin.php?logout=1" target="_blank" class="nav-admin">👑 Panel Admin</a></li>
             </ul>
         </nav>
 

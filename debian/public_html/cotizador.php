@@ -45,6 +45,7 @@ $currentPage = 'cotizador';
 include __DIR__ . '/includes/header.php';
 
 $precios = $pdo->query("SELECT * FROM precios ORDER BY orden, id")->fetchAll();
+$mapaFull = require __DIR__ . '/includes/imagenes_full.php';
 ?>
 
 <section class="cotizador-hero">
@@ -58,7 +59,7 @@ $precios = $pdo->query("SELECT * FROM precios ORDER BY orden, id")->fetchAll();
         <div class="step">
             <span class="step-num">1</span>
             <h3>Elige tu material</h3>
-            <p>Identifica los materiales que tienes: tarjetas, metales, plásticos o residuos.</p>
+            <p>Identifica el material electrónico que tienes: tarjetas, procesadores, memorias, celulares.</p>
         </div>
         <div class="step">
             <span class="step-num">2</span>
@@ -87,12 +88,21 @@ $precios = $pdo->query("SELECT * FROM precios ORDER BY orden, id")->fetchAll();
     <?php endif; ?>
 
     <form method="POST" action="cotizador.php">
+        <div class="buscador">
+            <input type="search" id="buscar-cotizador" placeholder="🔎 Buscar material (ej. RAM, procesador, cobre...)" autocomplete="off">
+            <span id="contador-cotizador" class="contador"></span>
+        </div>
+
         <div class="cotizador-card">
             <div class="cotizador-grid">
                 <?php foreach ($precios as $p): ?>
-                <div class="cotizador-item">
-                    <?php if (!empty($p['imagen'])): ?>
-                        <img class="cotizador-thumb" src="<?= htmlspecialchars($p['imagen']) ?>" alt="<?= htmlspecialchars($p['material']) ?>" loading="lazy">
+                <div class="cotizador-item" data-search="<?= htmlspecialchars(mb_strtolower($p['material'] . ' ' . $p['descripcion'])) ?>">
+                    <?php if (!empty($p['imagen'])):
+                        $mini = basename($p['imagen']);
+                        $orig = $mapaFull[$mini] ?? null;
+                        $fullUrl = $orig ? 'img/emex-full/' . $orig : $p['imagen'];
+                    ?>
+                        <img class="cotizador-thumb" src="<?= htmlspecialchars($p['imagen']) ?>" alt="<?= htmlspecialchars($p['material']) ?>" loading="lazy" data-full="<?= htmlspecialchars($fullUrl) ?>" data-title="<?= htmlspecialchars($p['material']) ?>" data-sub="<?= number_format((float)$p['precio'], 0) ?> MXN / <?= htmlspecialchars($p['unidad']) ?>">
                     <?php endif; ?>
                     <label for="cant-<?= (int)$p['id'] ?>">
                         <?= htmlspecialchars($p['material']) ?> — $<?= number_format((float)$p['precio'], 0) ?> / <?= htmlspecialchars($p['unidad']) ?>
@@ -139,6 +149,24 @@ $precios = $pdo->query("SELECT * FROM precios ORDER BY orden, id")->fetchAll();
     });
 
     calcular();
+
+    // Buscador de materiales del cotizador
+    const buscarCot = document.getElementById('buscar-cotizador');
+    const contadorCot = document.getElementById('contador-cotizador');
+    const itemsCot = document.querySelectorAll('.cotizador-item');
+
+    function filtrarCotizador() {
+        const q = buscarCot.value.toLowerCase().trim();
+        let visibles = 0;
+        itemsCot.forEach(item => {
+            const coincide = item.dataset.search.includes(q);
+            item.style.display = coincide ? '' : 'none';
+            if (coincide) visibles++;
+        });
+        contadorCot.textContent = q ? ('Mostrando ' + visibles + ' de ' + itemsCot.length) : '';
+    }
+
+    buscarCot.addEventListener('input', filtrarCotizador);
 </script>
 
 <?php include __DIR__ . '/includes/footer.php'; ?>

@@ -74,10 +74,28 @@ if (empty($_SESSION['autenticado'])) {
     exit;
 }
 
+// Guardar cambios de precios
+if ($_SERVER['REQUEST_METHOD'] === 'POST' && isset($_POST['precio']) && is_array($_POST['precio'])) {
+    $stmt = $pdo->prepare("UPDATE precios SET precio = ? WHERE id = ?");
+    $n = 0;
+    foreach ($_POST['precio'] as $id => $val) {
+        $id = (int)$id;
+        $val = (float)$val;
+        if ($id > 0 && $val >= 0) {
+            $stmt->execute([$val, $id]);
+            $n++;
+        }
+    }
+    header('Location: admin.php?tab=precios&guardado=' . $n);
+    exit;
+}
+
 // Cargar datos
 $contacto = $pdo->query("SELECT * FROM mensajes_contacto ORDER BY fecha DESC")->fetchAll();
 $chat     = $pdo->query("SELECT id, usuario, mensaje, session_id, fecha FROM chat_mensajes ORDER BY id ASC")->fetchAll();
 $visitas  = $pdo->query("SELECT * FROM log_actividad ORDER BY fecha DESC LIMIT 30")->fetchAll();
+$cotizaciones = $pdo->query("SELECT * FROM cotizaciones ORDER BY fecha DESC")->fetchAll();
+$precios      = $pdo->query("SELECT * FROM precios ORDER BY orden, id")->fetchAll();
 
 // Contar conversaciones únicas
 $chatSessions = [];
@@ -158,6 +176,8 @@ function e($s) { return htmlspecialchars((string)$s, ENT_QUOTES, 'UTF-8'); }
         <div class="tabs">
             <div class="tab active" data-tab="contacto">📩 Mensajes de contacto <span class="count"><?php echo count($contacto); ?></span></div>
             <div class="tab" data-tab="chat">💬 Chat <span class="count" id="chat-count"><?php echo $numSesiones; ?></span></div>
+            <div class="tab" data-tab="cotizaciones">🧾 Cotizaciones <span class="count"><?php echo count($cotizaciones); ?></span></div>
+            <div class="tab" data-tab="precios">💰 Precios <span class="count"><?php echo count($precios); ?></span></div>
             <div class="tab" data-tab="visitas">📊 Visitas (log)</div>
         </div>
 
@@ -223,6 +243,74 @@ function e($s) { return htmlspecialchars((string)$s, ENT_QUOTES, 'UTF-8'); }
                 </tbody>
             </table>
             <?php endif; ?>
+        </div>
+
+        <!-- COTIZACIONES -->
+        <div class="panel" id="tab-cotizaciones">
+            <h2>Cotizaciones guardadas</h2>
+            <?php if (count($cotizaciones) === 0): ?>
+                <div class="empty">No hay cotizaciones guardadas todavía.</div>
+            <?php else: ?>
+            <table>
+                <thead><tr><th>#</th><th>Fecha</th><th>IP</th><th>Materiales</th><th>Total</th></tr></thead>
+                <tbody>
+                <?php foreach ($cotizaciones as $cz):
+                    $items = json_decode($cz['items'], true);
+                ?>
+                    <tr>
+                        <td><?php echo (int)$cz['id']; ?></td>
+                        <td class="hora"><?php echo e($cz['fecha']); ?></td>
+                        <td><?php echo e($cz['ip']); ?></td>
+                        <td>
+                            <?php if (is_array($items)): ?>
+                                <?php foreach ($items as $it): ?>
+                                    <div>
+                                        <strong><?php echo e($it['material'] ?? ''); ?></strong>:
+                                        <?php echo e($it['cantidad'] ?? 0); ?> <?php echo e($it['unidad'] ?? ''); ?>
+                                        × $<?php echo e($it['precio'] ?? 0); ?> = $<?php echo number_format((float)($it['subtotal'] ?? 0), 2); ?>
+                                    </div>
+                                <?php endforeach; ?>
+                            <?php else: ?>
+                                <?php echo e($cz['items']); ?>
+                            <?php endif; ?>
+                        </td>
+                        <td><strong>$<?php echo number_format((float)$cz['total'], 2); ?></strong></td>
+                    </tr>
+                <?php endforeach; ?>
+                </tbody>
+            </table>
+            <?php endif; ?>
+        </div>
+
+        <!-- PRECIOS -->
+        <div class="panel" id="tab-precios">
+            <h2>Precios de los productos</h2>
+            <?php if (isset($_GET['guardado'])): ?>
+                <div style="background:#e8f5e9;border-left:4px solid #2e7d32;padding:12px 16px;border-radius:6px;margin-bottom:16px;color:#1b5e20;">
+                    ✅ Precios actualizados (<?php echo (int)$_GET['guardado']; ?> productos). Los cambios ya se guardaron en la base de datos.
+                </div>
+            <?php endif; ?>
+            <form method="POST" action="admin.php">
+                <table>
+                    <thead><tr><th>#</th><th>Material</th><th>Categoría</th><th>Unidad</th><th>Precio (MXN)</th></tr></thead>
+                    <tbody>
+                    <?php foreach ($precios as $p): ?>
+                        <tr>
+                            <td><?php echo (int)$p['id']; ?></td>
+                            <td><strong><?php echo e($p['material']); ?></strong></td>
+                            <td class="hora"><?php echo e($p['categoria']); ?></td>
+                            <td><?php echo e($p['unidad']); ?></td>
+                            <td>
+                                <input type="number" name="precio[<?php echo (int)$p['id']; ?>]" value="<?php echo e($p['precio']); ?>" min="0" step="0.01" style="width:110px;padding:8px;border:1px solid #ccc;border-radius:6px;font-size:0.95rem;">
+                            </td>
+                        </tr>
+                    <?php endforeach; ?>
+                    </tbody>
+                </table>
+                <div style="margin-top:16px;">
+                    <button type="submit" style="background:#2e7d32;color:#fff;border:none;padding:12px 26px;border-radius:6px;font-size:1rem;font-weight:600;cursor:pointer;">Guardar cambios de precios</button>
+                </div>
+            </form>
         </div>
     </div>
 
@@ -343,6 +431,14 @@ function e($s) { return htmlspecialchars((string)$s, ENT_QUOTES, 'UTF-8'); }
         setInterval(() => {
             if (document.getElementById('tab-chat').classList.contains('active')) cargarChat();
         }, 3000);
+
+        // Abrir pestaña según la URL (?tab=precios, ?tab=cotizaciones, etc.)
+        (function () {
+            const tabParam = new URLSearchParams(location.search).get('tab');
+            if (!tabParam) return;
+            const t = document.querySelector('.tab[data-tab="' + tabParam + '"]');
+            if (t) t.click();
+        })();
     </script>
 </body>
 </html>

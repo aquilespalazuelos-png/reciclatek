@@ -13,7 +13,7 @@ include __DIR__ . '/includes/header.php';
     <img src="img/placa_base.jpg" alt="Electrónica">
 
     <h2>¿Qué reciclamos?</h2>
-    <p>Aceptamos equipos electrónicos fuera de uso para recuperar metales, plásticos y componentes reutilizables, reduciendo el impacto ambiental de la basura electrónica.</p>
+    <p>Aceptamos equipos electrónicos fuera de uso para recuperar componentes y materiales reutilizables, reduciendo el impacto ambiental de la basura electrónica.</p>
 
     <h2>Ejemplos que puedes traer</h2>
     <ul>
