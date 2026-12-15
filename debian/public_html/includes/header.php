@@ -8,7 +8,7 @@ if (!isset($currentPage)) $currentPage = '';
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title><?= htmlspecialchars($pageTitle) ?></title>
-    <link rel="stylesheet" href="css/styles.css">
+    <link rel="stylesheet" href="css/styles.css?v=<?= @filemtime(__DIR__ . '/../css/styles.css') ?: 1 ?>">
 </head>
 <body>
 
