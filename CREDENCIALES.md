@@ -47,7 +47,7 @@ Estas credenciales están definidas en el archivo `.env`.
 | Usuario | `aquiles` |
 | Contraseña | `1234` |
 
-Pestañas del panel: Mensajes de contacto · Chat · Cotizaciones · Precios (editables) · Visitas.
+Pestañas del panel: Mensajes de contacto · Chat · Cotizaciones · Precios (editables) · Visitas · Accesos.
 
 > La contraseña se almacena como hash bcrypt en `admin.php`. Para cambiarla, genera un nuevo hash con:
 > `php -r "echo password_hash('nueva_clave', PASSWORD_DEFAULT);"`

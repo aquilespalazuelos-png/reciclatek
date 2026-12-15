@@ -179,6 +179,7 @@ function e($s) { return htmlspecialchars((string)$s, ENT_QUOTES, 'UTF-8'); }
             <div class="tab" data-tab="cotizaciones">🧾 Cotizaciones <span class="count"><?php echo count($cotizaciones); ?></span></div>
             <div class="tab" data-tab="precios">💰 Precios <span class="count"><?php echo count($precios); ?></span></div>
             <div class="tab" data-tab="visitas">📊 Visitas (log)</div>
+            <div class="tab" data-tab="accesos">🔗 Accesos</div>
         </div>
 
         <!-- CONTACTO -->
@@ -311,6 +312,39 @@ function e($s) { return htmlspecialchars((string)$s, ENT_QUOTES, 'UTF-8'); }
                     <button type="submit" style="background:#2e7d32;color:#fff;border:none;padding:12px 26px;border-radius:6px;font-size:1rem;font-weight:600;cursor:pointer;">Guardar cambios de precios</button>
                 </div>
             </form>
+        </div>
+
+        <!-- ACCESOS -->
+        <div class="panel" id="tab-accesos">
+            <h2>Accesos rápidos</h2>
+            <p style="color:#666;margin-bottom:20px;">Enlaces a las herramientas del proyecto. Se abren en una pestaña nueva.</p>
+            <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:16px;">
+                <a href="admin_chat.php" target="_blank" style="display:block;background:#f9fafb;border:1px solid #e5e7eb;border-radius:10px;padding:18px;text-decoration:none;color:#333;">
+                    <div style="font-size:1.5rem;margin-bottom:6px;">💬</div>
+                    <div style="font-weight:700;color:#2e7d32;">Panel de chat admin</div>
+                    <div style="font-size:0.8rem;color:#888;">admin_chat.php · debian / debian</div>
+                </a>
+                <a href="prueba_pdo.php" target="_blank" style="display:block;background:#f9fafb;border:1px solid #e5e7eb;border-radius:10px;padding:18px;text-decoration:none;color:#333;">
+                    <div style="font-size:1.5rem;margin-bottom:6px;">📊</div>
+                    <div style="font-weight:700;color:#2e7d32;">Monitoreo (visitas)</div>
+                    <div style="font-size:0.8rem;color:#888;">prueba_pdo.php</div>
+                </a>
+                <a href="diagrama.php" target="_blank" style="display:block;background:#f9fafb;border:1px solid #e5e7eb;border-radius:10px;padding:18px;text-decoration:none;color:#333;">
+                    <div style="font-size:1.5rem;margin-bottom:6px;">🗺️</div>
+                    <div style="font-weight:700;color:#2e7d32;">Diagrama de arquitectura</div>
+                    <div style="font-size:0.8rem;color:#888;">diagrama.php</div>
+                </a>
+                <a href="respaldo.php" target="_blank" style="display:block;background:#f9fafb;border:1px solid #e5e7eb;border-radius:10px;padding:18px;text-decoration:none;color:#333;">
+                    <div style="font-size:1.5rem;margin-bottom:6px;">💾</div>
+                    <div style="font-weight:700;color:#2e7d32;">Respaldo (backup)</div>
+                    <div style="font-size:0.8rem;color:#888;">respaldo.php</div>
+                </a>
+                <a href="http://reciclatek.local:8080" target="_blank" style="display:block;background:#f9fafb;border:1px solid #e5e7eb;border-radius:10px;padding:18px;text-decoration:none;color:#333;">
+                    <div style="font-size:1.5rem;margin-bottom:6px;">🗄️</div>
+                    <div style="font-weight:700;color:#2e7d32;">phpMyAdmin</div>
+                    <div style="font-size:0.8rem;color:#888;">puerto 8080 · debian / debian</div>
+                </a>
+            </div>
         </div>
     </div>
 

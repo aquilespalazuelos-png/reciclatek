@@ -120,6 +120,7 @@ Protegido con login (`aquiles` / `1234`). Pestañas:
 - **🧾 Cotizaciones** — historial de cotizaciones guardadas.
 - **💰 Precios** — edición de precios de los 150 productos (se guarda en MySQL).
 - **📊 Visitas** — últimas 30 visitas.
+- **🔗 Accesos** — enlaces rápidos a chat admin, monitoreo, diagrama, respaldo y phpMyAdmin.
 
 ### Chat (`admin_chat.php`)
 Panel de chat con login propio (`debian` / `debian`).
