@@ -20,8 +20,8 @@ include __DIR__ . '/includes/header.php';
 ?>
 
 <!-- SECCIÓN HERO -->
-<section class="hero" style="background-image: linear-gradient(rgba(0,0,0,0.65), rgba(0,0,0,0.65)), url('img/medio_ambiente.jpg'); background-size: cover; background-position: center;">
-    <img src="img/logo.png" alt="ReciclaTek" style="max-width: 260px; width: 100%; height: auto; margin-bottom: 20px;">
+<section class="hero" style="background-image: linear-gradient(rgba(0,0,0,0.7), rgba(0,0,0,0.7)), url('img/medio_ambiente.jpg'); background-size: cover; background-position: center;">
+    <img src="img/logo.png" alt="ReciclaTek" class="hero-logo">
     <h1>Vende tu chatarra electrónica</h1>
     <p>Reciclamos tarjetas, metales, plásticos y residuos electrónicos. Te pagamos bien y cuidamos el medio ambiente.</p>
     <div class="hero-btns">

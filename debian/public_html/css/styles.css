@@ -36,7 +36,7 @@ header {
     gap: 20px;
 }
 header .logo { display: flex; align-items: center; }
-header .logo img { height: 56px; width: auto; object-fit: contain; }
+header .logo img { height: 44px; width: auto; object-fit: contain; }
 
 nav ul {
     list-style: none;
@@ -83,13 +83,48 @@ nav a.active { color: var(--primary); border-bottom: 2px solid var(--primary); p
 .hero {
     background: var(--dark);
     color: #fff;
-    padding: 110px 50px;
+    padding: 70px 30px;
     text-align: center;
     position: relative;
 }
-.hero h1 { font-size: 3rem; margin: 0 0 15px; line-height: 1.2; }
-.hero p { font-size: 1.25rem; color: #ccc; margin: 8px 0; max-width: 700px; margin-left: auto; margin-right: auto; }
-.hero .hero-btns { margin-top: 30px; display: flex; gap: 15px; justify-content: center; flex-wrap: wrap; }
+.hero-logo {
+    max-width: 140px;
+    width: 100%;
+    height: auto;
+    margin-bottom: 15px;
+    animation: floatY 3s ease-in-out infinite;
+}
+.hero h1 {
+    font-size: 2.4rem;
+    margin: 0 0 12px;
+    line-height: 1.2;
+    animation: fadeUp 0.7s ease-out;
+}
+.hero p {
+    font-size: 1.1rem;
+    color: #ccc;
+    margin: 8px auto;
+    max-width: 640px;
+    animation: fadeUp 0.7s ease-out 0.15s both;
+}
+.hero .hero-btns {
+    margin-top: 26px;
+    display: flex;
+    gap: 15px;
+    justify-content: center;
+    flex-wrap: wrap;
+    animation: fadeUp 0.7s ease-out 0.3s both;
+}
+
+/* Animaciones */
+@keyframes floatY {
+    0%, 100% { transform: translateY(0); }
+    50% { transform: translateY(-10px); }
+}
+@keyframes fadeUp {
+    from { opacity: 0; transform: translateY(18px); }
+    to { opacity: 1; transform: translateY(0); }
+}
 
 /* ============ SECCIÓN SERVICIOS / MATERIALES ============ */
 .services { padding: 70px 50px; background: var(--light); text-align: center; }
@@ -240,11 +275,16 @@ footer {
 
 /* ============ RESPONSIVE ============ */
 @media (max-width: 768px) {
-    header { flex-direction: column; padding: 15px 20px; gap: 10px; }
-    nav ul { flex-wrap: wrap; justify-content: center; gap: 15px; }
-    .hero { padding: 70px 20px; }
-    .hero h1 { font-size: 2rem; }
+    header { flex-direction: column; padding: 12px 20px; gap: 10px; }
+    header .logo img { height: 38px; }
+    nav ul { flex-wrap: wrap; justify-content: center; gap: 14px; }
+    .hero { padding: 50px 20px; }
+    .hero-logo { max-width: 100px; }
+    .hero h1 { font-size: 1.8rem; }
+    .hero p { font-size: 1rem; }
     .services, .contact-section, .precios-section, .cotizador-section { padding: 50px 20px; }
     .info-section { flex-direction: column; padding: 50px 20px; }
     .info-text h2 { font-size: 1.8rem; }
+    .precios-table { font-size: 0.85rem; }
+    .precios-table th, .precios-table td { padding: 10px 8px; }
 }
