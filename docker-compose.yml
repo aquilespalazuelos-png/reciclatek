@@ -46,8 +46,6 @@ services:
     mem_limit: 128m
     environment:
       PMA_HOST: reciclatek_mysql
-      PMA_USER: ${MYSQL_USER:-debian}
-      PMA_PASSWORD: ${MYSQL_PASSWORD:-debian}
     ports:
       - "8080:80"
     depends_on:
