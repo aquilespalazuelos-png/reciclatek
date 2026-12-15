@@ -225,6 +225,11 @@ nav a.active { color: var(--primary); border-bottom: 2px solid var(--primary); p
 .precios-table tr:hover td { background: var(--primary-light); }
 .precios-table .precio { font-weight: 700; color: var(--primary); white-space: nowrap; }
 .precios-table .categoria { background: #f9fafb; font-weight: 700; color: #1a1a1a; }
+.precios-table .thumb {
+    width: 42px; height: 42px; object-fit: contain;
+    border-radius: 8px; background: #f1f8e9;
+    vertical-align: middle; margin-right: 10px;
+}
 
 /* ============ COTIZADOR ============ */
 .cotizador-hero { background: linear-gradient(135deg, var(--primary-dark), var(--primary)); color: #fff; padding: 60px 30px; text-align: center; }
@@ -263,6 +268,22 @@ nav a.active { color: var(--primary); border-bottom: 2px solid var(--primary); p
     transition: border-color 0.2s;
 }
 .cotizador-item input:focus { outline: none; border-color: var(--primary); }
+.cotizador-thumb {
+    width: 100%; height: 90px; object-fit: contain;
+    border-radius: 8px; background: #f1f8e9;
+    margin-bottom: 8px; display: block;
+}
+.cotizador-ok {
+    background: #e8f5e9; border-left: 4px solid var(--primary);
+    padding: 14px 18px; border-radius: 6px; margin-bottom: 18px;
+    color: #1b5e20; font-size: 1rem;
+}
+.cotizador-err {
+    background: #fdecea; border-left: 4px solid #c62828;
+    padding: 14px 18px; border-radius: 6px; margin-bottom: 18px;
+    color: #c62828; font-size: 0.95rem;
+}
+.cotizador-links .btn { margin: 6px 4px; }
 .cotizador-total {
     margin-top: 28px;
     padding: 22px;

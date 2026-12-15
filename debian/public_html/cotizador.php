@@ -1,7 +1,50 @@
 <?php
+require 'conexion.php';
+
+$guardado = false;
+$error = '';
+$totalGuardado = 0;
+
+if ($_SERVER['REQUEST_METHOD'] === 'POST') {
+    $cantidades = $_POST['cant'] ?? [];
+    $precios = $pdo->query("SELECT * FROM precios")->fetchAll();
+    $items = [];
+    $total = 0.0;
+
+    foreach ($precios as $p) {
+        $cant = isset($cantidades[$p['id']]) ? (float)$cantidades[$p['id']] : 0;
+        if ($cant > 0) {
+            $subtotal = $cant * (float)$p['precio'];
+            $total += $subtotal;
+            $items[] = [
+                'material' => $p['material'],
+                'cantidad' => $cant,
+                'unidad'   => $p['unidad'],
+                'precio'   => (float)$p['precio'],
+                'subtotal' => $subtotal,
+            ];
+        }
+    }
+
+    if (count($items) === 0) {
+        $error = 'Ingresa al menos una cantidad mayor a 0 para cotizar.';
+    } else {
+        $stmt = $pdo->prepare("INSERT INTO cotizaciones (ip, items, total) VALUES (?, ?, ?)");
+        $stmt->execute([
+            $_SERVER['REMOTE_ADDR'] ?? null,
+            json_encode($items, JSON_UNESCAPED_UNICODE),
+            $total
+        ]);
+        $guardado = true;
+        $totalGuardado = $total;
+    }
+}
+
 $pageTitle   = 'Cotizador - ReciclaTek';
 $currentPage = 'cotizador';
 include __DIR__ . '/includes/header.php';
+
+$precios = $pdo->query("SELECT * FROM precios ORDER BY orden, id")->fetchAll();
 ?>
 
 <section class="cotizador-hero">
@@ -34,68 +77,45 @@ include __DIR__ . '/includes/header.php';
     <h2>Calcula tu estimado</h2>
     <p class="subtitle">Ingresa la cantidad de kilos (o piezas) de cada material. El total se calcula automáticamente.</p>
 
-    <div class="cotizador-card">
-        <div class="cotizador-grid">
-            <div class="cotizador-item">
-                <label for="tarjetas">Tarjeta madre — $85 / kg</label>
-                <input type="number" id="tarjetas" min="0" step="0.1" value="0" data-precio="85">
+    <?php if ($guardado): ?>
+        <div class="cotizador-ok">
+            ✅ Tu cotización se guardó correctamente. Total estimado: <strong>$<?= number_format($totalGuardado, 2) ?> MXN</strong>
+        </div>
+    <?php endif; ?>
+    <?php if ($error !== ''): ?>
+        <div class="cotizador-err">⚠️ <?= htmlspecialchars($error) ?></div>
+    <?php endif; ?>
+
+    <form method="POST" action="cotizador.php">
+        <div class="cotizador-card">
+            <div class="cotizador-grid">
+                <?php foreach ($precios as $p): ?>
+                <div class="cotizador-item">
+                    <img class="cotizador-thumb" src="<?= htmlspecialchars($p['imagen']) ?>" alt="<?= htmlspecialchars($p['material']) ?>">
+                    <label for="cant-<?= (int)$p['id'] ?>">
+                        <?= htmlspecialchars($p['material']) ?> — $<?= number_format((float)$p['precio'], 0) ?> / <?= htmlspecialchars($p['unidad']) ?>
+                    </label>
+                    <input type="number" id="cant-<?= (int)$p['id'] ?>" name="cant[<?= (int)$p['id'] ?>]" min="0" step="<?= $p['unidad'] === 'kg' ? '0.1' : '1' ?>" value="0" data-precio="<?= (float)$p['precio'] ?>">
+                </div>
+                <?php endforeach; ?>
             </div>
-            <div class="cotizador-item">
-                <label for="procesadores">Procesadores — $120 / kg</label>
-                <input type="number" id="procesadores" min="0" step="0.1" value="0" data-precio="120">
+
+            <div class="cotizador-total">
+                Total estimado
+                <strong id="total">$0.00</strong>
+                <span style="font-size:0.85rem; color:var(--gray);">MXN</span>
             </div>
-            <div class="cotizador-item">
-                <label for="ram">Memoria RAM — $35 / pieza</label>
-                <input type="number" id="ram" min="0" step="1" value="0" data-precio="35">
-            </div>
-            <div class="cotizador-item">
-                <label for="discos">Discos duros — $18 / pieza</label>
-                <input type="number" id="discos" min="0" step="1" value="0" data-precio="18">
-            </div>
-            <div class="cotizador-item">
-                <label for="cobre">Cobre — $120 / kg</label>
-                <input type="number" id="cobre" min="0" step="0.1" value="0" data-precio="120">
-            </div>
-            <div class="cotizador-item">
-                <label for="bronce">Bronce — $90 / kg</label>
-                <input type="number" id="bronce" min="0" step="0.1" value="0" data-precio="90">
-            </div>
-            <div class="cotizador-item">
-                <label for="aluminio">Aluminio — $28 / kg</label>
-                <input type="number" id="aluminio" min="0" step="0.1" value="0" data-precio="28">
-            </div>
-            <div class="cotizador-item">
-                <label for="pet">Plástico PET — $8 / kg</label>
-                <input type="number" id="pet" min="0" step="0.1" value="0" data-precio="8">
-            </div>
-            <div class="cotizador-item">
-                <label for="hdpe">Plástico HDPE — $10 / kg</label>
-                <input type="number" id="hdpe" min="0" step="0.1" value="0" data-precio="10">
-            </div>
-            <div class="cotizador-item">
-                <label for="baterias">Baterías — $15 / kg</label>
-                <input type="number" id="baterias" min="0" step="0.1" value="0" data-precio="15">
-            </div>
-            <div class="cotizador-item">
-                <label for="fuentes">Fuentes de poder — $12 / pieza</label>
-                <input type="number" id="fuentes" min="0" step="1" value="0" data-precio="12">
+
+            <div class="cotizador-nota">
+                ⚠️ Este es un precio <strong>estimado</strong>. El precio final se confirma al pesar y clasificar tu material.
             </div>
         </div>
 
-        <div class="cotizador-total">
-            Total estimado
-            <strong id="total">$0.00</strong>
-            <span style="font-size:0.85rem; color:var(--gray);">MXN</span>
+        <div class="cotizador-links">
+            <button type="submit" class="btn btn-primary">Guardar cotización</button>
+            <a href="precios.php" class="btn btn-outline">Ver lista completa de precios</a>
         </div>
-
-        <div class="cotizador-nota">
-            ⚠️ Este es un precio <strong>estimado</strong>. El precio final se confirma al pesar y clasificar tu material.
-        </div>
-    </div>
-
-    <div class="cotizador-links">
-        <a href="precios.php" class="btn btn-outline">Ver lista completa de precios</a>
-    </div>
+    </form>
 </section>
 
 <script>
