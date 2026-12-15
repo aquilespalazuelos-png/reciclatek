@@ -91,7 +91,9 @@ $precios = $pdo->query("SELECT * FROM precios ORDER BY orden, id")->fetchAll();
             <div class="cotizador-grid">
                 <?php foreach ($precios as $p): ?>
                 <div class="cotizador-item">
-                    <img class="cotizador-thumb" src="<?= htmlspecialchars($p['imagen']) ?>" alt="<?= htmlspecialchars($p['material']) ?>">
+                    <?php if (!empty($p['imagen'])): ?>
+                        <img class="cotizador-thumb" src="<?= htmlspecialchars($p['imagen']) ?>" alt="<?= htmlspecialchars($p['material']) ?>" loading="lazy">
+                    <?php endif; ?>
                     <label for="cant-<?= (int)$p['id'] ?>">
                         <?= htmlspecialchars($p['material']) ?> — $<?= number_format((float)$p['precio'], 0) ?> / <?= htmlspecialchars($p['unidad']) ?>
                     </label>
@@ -140,3 +142,4 @@ $precios = $pdo->query("SELECT * FROM precios ORDER BY orden, id")->fetchAll();
 </script>
 
 <?php include __DIR__ . '/includes/footer.php'; ?>
+

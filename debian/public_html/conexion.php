@@ -84,22 +84,10 @@ $pdo->exec("
 
 // Semilla de precios (solo si la tabla está vacía)
 if ((int)$pdo->query("SELECT COUNT(*) FROM precios")->fetchColumn() === 0) {
-    $semilla = [
-        ['tarjeta-madre', 'Tarjeta madre', 'Tarjetas de computadora de escritorio', 'Electrónica', 85, 'kg', 'img/componentes/tarjeta-madre.svg', 1],
-        ['tarjeta-madre-laptop', 'Tarjeta madre laptop', 'Tarjetas de laptop', 'Electrónica', 75, 'kg', 'img/componentes/tarjeta-madre-laptop.svg', 2],
-        ['procesadores', 'Procesadores', 'CPU de computadora', 'Electrónica', 120, 'kg', 'img/componentes/procesadores.svg', 3],
-        ['ram', 'Memoria RAM', 'Módulos de memoria', 'Electrónica', 35, 'pieza', 'img/componentes/ram.svg', 4],
-        ['discos-duros', 'Discos duros', 'HDD / SSD', 'Electrónica', 18, 'pieza', 'img/componentes/discos-duros.svg', 5],
-        ['cobre', 'Cobre', 'Cable y lámina de cobre limpio', 'Metales', 120, 'kg', 'img/componentes/cobre.svg', 6],
-        ['bronce', 'Bronce', 'Piezas de bronce', 'Metales', 90, 'kg', 'img/componentes/bronce.svg', 7],
-        ['aluminio', 'Aluminio', 'Perfiles, lámina y disipadores', 'Metales', 28, 'kg', 'img/componentes/aluminio.svg', 8],
-        ['pet', 'PET', 'Botellas de plástico', 'Plásticos', 8, 'kg', 'img/componentes/pet.svg', 9],
-        ['hdpe', 'HDPE', 'Plástico rígido', 'Plásticos', 10, 'kg', 'img/componentes/hdpe.svg', 10],
-        ['baterias', 'Baterías', 'Baterías de equipos electrónicos', 'Residuos', 15, 'kg', 'img/componentes/baterias.svg', 11],
-        ['fuentes-poder', 'Fuentes de poder', 'Fuentes de computadora', 'Residuos', 12, 'pieza', 'img/componentes/fuentes-poder.svg', 12],
-    ];
+    $semilla = require __DIR__ . '/includes/precios_seed.php';
     $ins = $pdo->prepare("INSERT INTO precios (slug, material, descripcion, categoria, precio, unidad, imagen, orden) VALUES (?, ?, ?, ?, ?, ?, ?, ?)");
     foreach ($semilla as $s) {
         $ins->execute($s);
     }
 }
+

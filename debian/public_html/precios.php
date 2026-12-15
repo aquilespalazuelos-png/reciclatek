@@ -11,7 +11,17 @@ $categorias = [];
 foreach ($precios as $p) {
     $categorias[$p['categoria']][] = $p;
 }
-$iconos = ['Electrónica' => '🖥️', 'Metales' => '🔩', 'Plásticos' => '♻️', 'Residuos' => '🔋'];
+$iconos = [
+    'Procesadores y chips' => '🧠',
+    'Tarjetas de circuito' => '🖥️',
+    'Memoria RAM' => '💾',
+    'Celulares y tabletas' => '📱',
+    'Hardware diverso' => '🔧',
+    'Equipo completo y aparatos' => '🖨️',
+    'Premium — CPUs Intel (funcionando)' => '⭐',
+    'Premium — CPUs AMD y servidor (funcionando)' => '⭐',
+    'Premium — RAM (funcionando)' => '⭐',
+];
 ?>
 
 <section class="precios-section">
@@ -34,7 +44,9 @@ $iconos = ['Electrónica' => '🖥️', 'Metales' => '🔩', 'Plásticos' => '�
                 <?php foreach ($items as $p): ?>
                 <tr>
                     <td>
-                        <img class="thumb" src="<?= htmlspecialchars($p['imagen']) ?>" alt="<?= htmlspecialchars($p['material']) ?>">
+                        <?php if (!empty($p['imagen'])): ?>
+                            <img class="thumb" src="<?= htmlspecialchars($p['imagen']) ?>" alt="<?= htmlspecialchars($p['material']) ?>">
+                        <?php endif; ?>
                         <strong><?= htmlspecialchars($p['material']) ?></strong>
                     </td>
                     <td><?= htmlspecialchars($p['descripcion']) ?></td>
@@ -51,3 +63,4 @@ $iconos = ['Electrónica' => '🖥️', 'Metales' => '🔩', 'Plásticos' => '�
 </section>
 
 <?php include __DIR__ . '/includes/footer.php'; ?>
+
