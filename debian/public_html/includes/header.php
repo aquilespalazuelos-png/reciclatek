@@ -13,16 +13,22 @@ if (!isset($currentPage)) $currentPage = '';
 <body>
 
     <header>
-        <!-- Envolvemos el logo en un enlace para que al darle clic vuelva al inicio -->
-        <a href="index.php" class="logo" style="text-decoration: none;">
-            <img src="img/logo.png" alt="ReciclaTek Logo" style="height: 120px; width: auto; object-fit: contain;">
+        <a href="index.php" class="logo">
+            <img src="img/logo.png" alt="ReciclaTek Logo">
         </a>
-        
+
         <nav>
             <ul>
-                <li><a href="index.php"    class="<?= $currentPage === 'inicio'   ? 'active' : '' ?>">Inicio</a></li>
-                <li><a href="nosotros.php" class="<?= $currentPage === 'nosotros' ? 'active' : '' ?>">Nosotros</a></li>
-                <li><a href="contacto.php" class="<?= $currentPage === 'contacto' ? 'active' : '' ?>">Contacto</a></li>
+                <li><a href="index.php"    class="<?= $currentPage === 'inicio'    ? 'active' : '' ?>">Inicio</a></li>
+                <li><a href="precios.php"  class="<?= $currentPage === 'precios'   ? 'active' : '' ?>">Precios</a></li>
+                <li><a href="cotizador.php" class="<?= $currentPage === 'cotizador' ? 'active' : '' ?>">Cotizador</a></li>
+                <li><a href="nosotros.php" class="<?= $currentPage === 'nosotros'  ? 'active' : '' ?>">Nosotros</a></li>
+                <li><a href="faq.php"      class="<?= $currentPage === 'faq'       ? 'active' : '' ?>">FAQ</a></li>
+                <li><a href="contacto.php" class="<?= $currentPage === 'contacto'  ? 'active' : '' ?>">Contacto</a></li>
             </ul>
         </nav>
+
+        <div class="header-actions">
+            <a href="cotizador.php" class="btn btn-accent">Cotiza gratis</a>
+        </div>
     </header>

@@ -19,15 +19,14 @@ $currentPage = 'inicio';
 include __DIR__ . '/includes/header.php';
 ?>
 
-<!-- SECCIÓN DEL PAISAJE CON EL LOGO -->
-<section class="hero" style="background-image: url('img/medio_ambiente.jpg'); background-size: cover; background-position: center; position: relative; color: white; padding: 120px 20px; display: flex; align-items: center; justify-content: center;">
-    <!-- Capa oscura para que el logo resalte -->
-    <div style="position: absolute; top: 0; left: 0; width: 100%; height: 100%; background: rgba(0,0,0,0.5);"></div>
-    
-    <!-- Contenedor del Logo -->
-    <div style="position: relative; z-index: 1; text-align: center;">
-        <!-- Aquí va la imagen de tu logo. Asegúrate de que el archivo exista en la carpeta img/ -->
-        <img src="img/logo.png" alt="ReciclaTek" style="max-width: 400px; width: 100%; height: auto;">
+<!-- SECCIÓN HERO -->
+<section class="hero" style="background-image: linear-gradient(rgba(0,0,0,0.65), rgba(0,0,0,0.65)), url('img/medio_ambiente.jpg'); background-size: cover; background-position: center;">
+    <img src="img/logo.png" alt="ReciclaTek" style="max-width: 260px; width: 100%; height: auto; margin-bottom: 20px;">
+    <h1>Vende tu chatarra electrónica</h1>
+    <p>Reciclamos tarjetas, metales, plásticos y residuos electrónicos. Te pagamos bien y cuidamos el medio ambiente.</p>
+    <div class="hero-btns">
+        <a href="precios.php" class="btn btn-accent">Ver precios</a>
+        <a href="cotizador.php" class="btn btn-outline" style="color:#fff; border-color:#fff;">Cotizar ahora</a>
     </div>
 </section>
 
