@@ -46,20 +46,39 @@
 <body>
     <div class="contenedor">
         <pre class="mermaid">
-            flowchart TD
-                User(["Cliente / Navegador"]) -->|HTTP:80/443| PHP["reciclatek_php<br>Apache + PHP"]
-                User -->|HTTP:8080| PMA["reciclatek_phpmyadmin<br>phpMyAdmin"]
-                User -->|FTP:21| FTP["reciclatek_proftpd<br>ProFTPD"]
-                User -->|SFTP:2222| SFTP["reciclatek_sftp<br>atmoz/sftp"]
-
-                subgraph RedDocker ["Red Docker: reciclatek_network (Bridge)"]
-                    PHP -- "PDO / mysqli" --> DB[("reciclatek_mysql<br>MySQL 8.4")]
-                    PMA -- "PMA_HOST" --> DB
-                    
-                    FTP -- "Escribe archivos" --> Vol["Volumen compartido<br>./debian/public_html"]
-                    SFTP -- "Escribe archivos" --> Vol
-                    PHP -- "Lee archivos" --> Vol
+            flowchart TB
+                subgraph Usuario["🌐 Cliente / Navegador"]
+                    NAV["Navegador Web"]
+                    CLI["Cliente FTP/SFTP"]
                 end
+
+                subgraph RedDocker["🔗 Red Docker: reciclatek_network (bridge)"]
+                    PHP["reciclatek_php<br/>Apache + PHP 8.2<br/>puertos 80 / 443"]
+                    PMA["reciclatek_phpmyadmin<br/>phpMyAdmin<br/>puerto 8080"]
+                    FTP["reciclatek_proftpd<br/>ProFTPD<br/>puerto 21 + 30000-30009"]
+                    SFTP["reciclatek_sftp<br/>atmoz/sftp<br/>puerto 2222"]
+                    DB[("reciclatek_mysql<br/>MySQL 8.4<br/>puerto 3306 (interno)")]
+                end
+
+                subgraph Volumenes["💾 Volúmenes persistentes"]
+                    WEB["Volumen web<br/>./debian/public_html<br/>→ /var/www/html"]
+                    MYSQL["Volumen BD<br/>./mysql-data<br/>→ /var/lib/mysql"]
+                    KEYS["Volumen llaves<br/>./ssh-keys"]
+                end
+
+                NAV -->|"HTTP:80 / HTTPS:443"| PHP
+                NAV -->|"HTTP:8080"| PMA
+                CLI -->|"FTP:21"| FTP
+                CLI -->|"SFTP:2222"| SFTP
+
+                PHP -->|"PDO / mysqli (3306)"| DB
+                PMA -->|"PMA_HOST (3306)"| DB
+
+                PHP -->|"lee archivos"| WEB
+                FTP -->|"escribe archivos"| WEB
+                SFTP -->|"escribe archivos"| WEB
+                DB -->|"datos"| MYSQL
+                SFTP -->|"llaves host"| KEYS
         </pre>
     </div>
 </body>

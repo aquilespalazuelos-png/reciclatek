@@ -15,4 +15,15 @@ include __DIR__ . '/includes/header.php';
     </div>
 </section>
 
+<section class="map-section" style="padding: 60px 50px; max-width: 1100px; margin: 0 auto;">
+    <h2 style="color: #2e7d32; text-align: center; margin-bottom: 20px;">📍 Nuestra Ubicación</h2>
+    <div style="width: 100%; height: 400px; border-radius: 10px; overflow: hidden; box-shadow: 0 4px 15px rgba(0,0,0,0.15);">
+        <iframe
+            src="https://www.google.com/maps?q=Ruperto+L.+Paliza+1195+Sur,+Colonia+Guadalupe,+Culiac%C3%A1n,+Sinaloa&output=embed"
+            width="100%" height="400" style="border: 0;" allowfullscreen loading="lazy"
+            referrerpolicy="no-referrer-when-downgrade">
+        </iframe>
+    </div>
+</section>
+
 <?php include __DIR__ . '/includes/footer.php'; ?>

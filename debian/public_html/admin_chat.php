@@ -1,6 +1,7 @@
 <?php
-// Contraseña simple para entrar al panel. Cámbiala si quieres.
-$ADMIN_PASSWORD = 'reciclatek2025';
+// Credenciales simples para entrar al panel. Cámbialas si quieres.
+$ADMIN_USER     = 'debian';
+$ADMIN_PASSWORD = 'debian';
 session_start();
 
 if (isset($_GET['logout'])) {
@@ -8,11 +9,11 @@ if (isset($_GET['logout'])) {
     header('Location: admin_chat.php');
     exit;
 }
-if (isset($_POST['password'])) {
-    if ($_POST['password'] === $ADMIN_PASSWORD) {
+if (isset($_POST['usuario'], $_POST['password'])) {
+    if ($_POST['usuario'] === $ADMIN_USER && $_POST['password'] === $ADMIN_PASSWORD) {
         $_SESSION['admin'] = true;
     } else {
-        $error_login = 'Contraseña incorrecta';
+        $error_login = 'Usuario o contraseña incorrectos';
     }
 }
 ?>
@@ -53,7 +54,8 @@ if (isset($_POST['password'])) {
         <h2>👑 Panel Admin</h2>
         <?php if (!empty($error_login)): ?><div class="err"><?= $error_login ?></div><?php endif; ?>
         <form method="POST">
-            <input type="password" name="password" placeholder="Contraseña" required autofocus>
+            <input type="text" name="usuario" placeholder="Usuario" required autofocus>
+            <input type="password" name="password" placeholder="Contraseña" required>
             <button type="submit">Entrar</button>
         </form>
     </div>

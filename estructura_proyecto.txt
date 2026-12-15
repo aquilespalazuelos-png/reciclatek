@@ -1,0 +1,69 @@
+# Estructura del proyecto ReciclaTek
+# Árbol de carpetas y archivos principales
+
+proyecto reciclatek/
+│
+├── docker-compose.yml          # Orquestación de 5 servicios
+├── Dockerfile                  # Imagen PHP 8.2 + Apache + ProFTPD
+├── .env                        # Credenciales (no versionado)
+├── .env.example                # Plantilla de credenciales
+├── .gitignore                  # Exclusiones de Git
+│
+├── README.md                   # Documentación principal
+├── PLANEACION.md               # Planeación y objetivos
+├── CREDENCIALES.md             # Contraseñas y accesos
+├── Reporte_Tecnico_ReciclaTek.docx  # Reporte + bitácora
+├── diagrama.txt                # Diagrama ASCII de arquitectura
+├── diagrama_arquitectura.mmd   # Diagrama Mermaid de arquitectura
+│
+├── debian.fimaz.net.conf       # VirtualHost Apache (HTTP + HTTPS)
+├── proftpd.conf                # Configuración del servidor FTP
+├── my.cnf                      # Configuración de MySQL
+├── php.ini                     # Configuración de PHP
+│
+├── apache/
+│   └── 000-default.conf        # VirtualHost por defecto (respaldo)
+│
+├── ssh-keys/                   # Llaves SSH del servidor SFTP
+│   ├── ssh_host_ed25519_key
+│   ├── ssh_host_ed25519_key.pub
+│   ├── ssh_host_rsa_key
+│   └── ssh_host_rsa_key.pub
+│
+├── debian/
+│   └── public_html/            # Código web (sitio) → /var/www/html
+│       ├── index.php           # Página principal
+│       ├── nosotros.php        # Sección Nosotros (con mapa)
+│       ├── contacto.php        # Formulario de contacto
+│       ├── electronica.php     # Material: electrónica
+│       ├── metales.php         # Material: metales
+│       ├── plasticos.php       # Material: plásticos
+│       ├── residuos.php        # Material: residuos
+│       │
+│       ├── conexion.php        # Conexión PDO a MySQL + crear tablas
+│       ├── procesar_mensaje.php# Guarda mensajes de contacto
+│       ├── chat_api.php        # API del chat (JSON)
+│       │
+│       ├── admin.php           # Panel admin (login usuario+pass)
+│       ├── admin_chat.php      # Chat del administrador (login)
+│       ├── prueba_pdo.php      # Panel de monitoreo (log visitas)
+│       ├── respaldo.php        # Genera backups (SQL + sitio)
+│       ├── diagrama.php        # Diagrama Mermaid interactivo
+│       │
+│       ├── includes/
+│       │   ├── header.php      # Cabecera y menú de navegación
+│       │   └── footer.php      # Pie + widget chat + botón admin
+│       │
+│       ├── css/
+│       │   └── styles.css      # Hoja de estilos
+│       │
+│       └── img/                # Imágenes del sitio
+│           ├── logo.png
+│           ├── placa_base.jpg
+│           ├── bronce.jpg
+│           ├── pet.jpg
+│           ├── baterias.jpg
+│           └── medio_ambiente.jpg
+│
+└── mysql-data/                 # Volumen persistente MySQL (no versionado)
+    └── (archivos binarios de la base de datos)

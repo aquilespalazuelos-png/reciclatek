@@ -1,6 +1,7 @@
     <footer>
         <p><strong>ReciclaTek</strong> - Reciclaje Tecnológico</p>
         <p>Contacto: info@reciclatek.com | Tel: 6677129389 y 6677153300</p>
+        <p>Dirección: Ruperto L. Paliza 1195 Sur, Colonia Guadalupe, Culiacán, Sinaloa</p>
         <p>© 2025 ReciclaTek. Todos los derechos reservados.</p>
     </footer>
 
