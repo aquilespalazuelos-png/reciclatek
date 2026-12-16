@@ -6,6 +6,8 @@ Solución web basada en contenedores Docker para la gestión de una empresa de r
 
 ---
 
+## 📐 [Ver diagrama de flujo de la aplicación](ARQUITECTURA.md)
+
 ## 📋 Descripción
 
 ReciclaTek es una aplicación web que permite:

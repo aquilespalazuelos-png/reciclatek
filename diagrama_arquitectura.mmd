@@ -2,12 +2,12 @@
 # Formato Mermaid (se puede ver en diagrama.php o en mermaid.live)
 
 flowchart TB
-    subgraph Usuario["🌐 Cliente / Navegador"]
+    subgraph Usuario[" Cliente / Navegador"]
         NAV["Navegador Web"]
         CLI["Cliente FTP/SFTP"]
     end
 
-    subgraph RedDocker["🔗 Red Docker: reciclatek_network (bridge)"]
+    subgraph RedDocker[" Red Docker: reciclatek_network (bridge)"]
         PHP["reciclatek_php<br/>Apache + PHP 8.2<br/>puertos 80 / 443"]
         PMA["reciclatek_phpmyadmin<br/>phpMyAdmin<br/>puerto 8080"]
         FTP["reciclatek_proftpd<br/>ProFTPD<br/>puerto 21 + 30000-30009"]
@@ -15,7 +15,7 @@ flowchart TB
         DB[("reciclatek_mysql<br/>MySQL 8.4<br/>puerto 3306 (interno)")]
     end
 
-    subgraph Volumenes["💾 Volúmenes persistentes"]
+    subgraph Volumenes[" Volúmenes persistentes"]
         WEB["Volumen web<br/>./debian/public_html<br/>→ /var/www/html"]
         MYSQL["Volumen BD<br/>./mysql-data<br/>→ /var/lib/mysql"]
         KEYS["Volumen llaves<br/>./ssh-keys"]
